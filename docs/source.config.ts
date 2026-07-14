@@ -21,6 +21,10 @@ const docsSchema = frontmatterSchema.extend({
   experimental: z.boolean().optional(),
   /** When true, the page shows a "New" badge in the sidebar. */
   isNew: z.boolean().optional(),
+  /** When true, the page shows a "Deprecated" badge (a "Dep" pill in the
+   *  sidebar and a "Deprecated" badge at the top of the page). Signals that the
+   *  page's API may be removed in a future release. */
+  deprecated: z.boolean().optional(),
   /** When true, the page shows a "Legacy" badge at the top of the page. */
   legacy: z.boolean().optional(),
   /** Human-readable date the page/guide was written (e.g. "December 2025").

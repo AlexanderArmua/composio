@@ -4,6 +4,7 @@ import { decorateSidebarBadges } from '@/lib/decorate-sidebar-badges';
 
 interface BadgeFrontmatter {
   experimental?: boolean;
+  deprecated?: boolean;
   isNew?: boolean;
 }
 
@@ -11,11 +12,14 @@ const pages = source.getPages();
 const experimentalUrls = new Set(
   pages.filter((page) => (page.data as BadgeFrontmatter).experimental).map((page) => page.url),
 );
+const deprecatedUrls = new Set(
+  pages.filter((page) => (page.data as BadgeFrontmatter).deprecated).map((page) => page.url),
+);
 const newUrls = new Set(
   pages.filter((page) => (page.data as BadgeFrontmatter).isNew).map((page) => page.url),
 );
 
-const tree = decorateSidebarBadges(source.pageTree, experimentalUrls, newUrls);
+const tree = decorateSidebarBadges(source.pageTree, experimentalUrls, deprecatedUrls, newUrls);
 
 export default function Layout({ children }: LayoutProps<'/docs'>) {
   return (

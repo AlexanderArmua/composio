@@ -12,6 +12,7 @@ import { PageActions } from '@/components/page-actions';
 import { EditOnGitHub } from '@/components/edit-on-github';
 import { LegacyBadge } from '@/components/legacy-badge';
 import { ExperimentalBadge } from '@/components/experimental-badge';
+import { DeprecatedBadge } from '@/components/deprecated-badge';
 import { RelatedLinks } from '@/components/related-links';
 
 export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
@@ -47,6 +48,7 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
             </div>
           )}
           {data.experimental && <ExperimentalBadge />}
+          {data.deprecated && <DeprecatedBadge />}
           <DocsTitle>{data.title}</DocsTitle>
           <PageActions path={page.url} />
         </>
